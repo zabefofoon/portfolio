@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react'
+import { ChevronDown } from 'lucide-react'
+import { lazy, Suspense, useState } from 'react'
 import ScrollGears from './ScrollGears'
 import SectionNav from './SectionNav'
 import SmoothScroll from './SmoothScroll'
@@ -19,6 +20,7 @@ type Project = {
 }
 
 function App() {
+  const [expandedCompanies, setExpandedCompanies] = useState<string[]>([])
   const education = [
     {
       period: '2011.02 ~ 2014.02',
@@ -103,234 +105,295 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
     Phaser: 'bg-gray-100 text-gray-700',
   }
 
-  const companies: { company: string; period: string; projects: Project[] }[] = [
-    {
-      company: '크리에이블',
-      period: '2024.08 -',
-      projects: [
-        {
-          name: 'Asked',
-          url: 'https://asked.kr/',
-          thumbnail: '/resources/images/asked_logo.webp',
-          thumbnail_width: '80px',
-          period: '2026.05 -',
-          summary: '익명 소통 커뮤니티',
-          features: [
-            '프로젝트 초기 설정부터 운영 배포까지 담당',
-            'Nuxt 2 기반 서비스를 Nuxt 4로 재구축하며 로그인 유지와 미발견 오류에 대비하기 위해 점진적인 트래픽 전환 제안',
-            '로드밸런싱으로 트래픽을 단계적으로 전환하고 Microsoft Clarity·Google Analytics·서버 로그로 서비스 상태 모니터링',
-            'EC2 인스턴스 4대에서 Cloudflare Pages로 프론트엔드 배포 환경을 이전해 운영비를 90% 절감',
-            '가상 스크롤을 적용해 모바일 화면 처리와 발열 문제 개선',
-            '웹소켓 기반 채팅 화면을 개발하고 웹뷰 브리지를 통해 앱과 연동',
-            'GitHub Actions를 활용한 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
-            'i18n을 적용해 다국어를 지원하고, Google 스프레드시트와 메시지 키를 동기화',
-            '디자인 토큰을 적용 및 다크 모드 지원',
-            'Go(Fiber) 기반 API 서버에서 미디어 업로드 및 게시글 작성 API 구현',
-          ],
-          technologies: ['Nuxt4', 'Tailwindcss', 'Go', 'MySQL'],
-        },
-        {
-          name: '짤스튜디오',
-          url: 'https://zzal.studio/',
-          thumbnail: '/resources/images/zzal_logo.webp',
-          period: '2024.08 ~',
-          summary: '수익창출 플랫폼',
-          features: [
-            'AI 보이스 기반 TTS 편집 도구에서 스크립트 편집, 보이스 설정, 프로젝트 관리 화면과 API 연동 개발',
-            '대형 라이브러리 청크 분리와 SSR 환경의 hydration 불일치·초기 렌더링 오류 개선',
-            'ECS에서 Cloudflare Pages로 프론트엔드 배포 환경을 이전해 운영 과정을 개선하고 비용 최적화',
-            'YouTube·다음 채널별 실적 대시보드와 빠른 정산·출금 화면 개발',
-            '카카오 숏폼 크리에이터 인증, 채널 조회 및 신청 흐름 연동',
-            '크리에이터 광고 캠페인 참여 기능과 프로모션 랜딩 페이지 개발',
-            'Rust(Axum) 기반 API 서버 재구축과 EC2에서 ECS·Fargate로의 서버 이전에 참여',
-          ],
-          technologies: ['Nuxt3', 'Nuxt4', 'Rust'],
-        },
-        {
-          name: 'MCN 전용 짤스튜디오',
-          url: 'https://zzal.studio/',
-          thumbnail: '/resources/images/zzal_logo.webp',
-          period: '2024.08 ~ 2025.10',
-          summary: '수익창출 플랫폼',
-          features: [
-            '프로젝트 초기 설정부터 운영 배포까지 담당',
-            '짤스튜디오 API를 연동해 로그인·정산·채널 인증 및 채널·멤버 관리 기능 개발',
-            '디자인 토큰을 적용해 화면 스타일 구성',
-          ],
-          technologies: ['Nuxt3', 'Tailwindcss'],
-        },
-        {
-          name: '사운드아카이브',
-          url: 'https://sound-archive.cloud/',
-          thumbnail: '/resources/images/sound_archive.webp',
-          thumbnail_width: '80px',
-          period: '2026.05 ~ 2026.08',
-          summary: '음원 서비스',
-          features: [
-            '프로젝트 초기 설정부터 운영 배포까지 담당',
-            '음원 재생 UI와 채널 인증·구독 결제 기능 개발',
-            'Google OAuth를 연동하고 사용자 인증 흐름 구현',
-            'GitHub Actions를 활용한 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
-            'i18n을 적용해 다국어를 지원하고, Google 스프레드시트와 메시지 키를 동기화',
-          ],
-          technologies: ['Nuxt4', 'Tailwindcss'],
-        },
-        {
-          name: '고고고',
-          url: 'http://getstar.kr/',
-          thumbnail: '/resources/images/gogogo_logo.webp',
-          thumbnail_width: '80px',
-          period: '2025.06 ~ 2026.09',
-          summary: '리워드 적립 서비스',
-          features: [
-            '프로젝트 초기 설정부터 운영 배포까지 담당',
-            'Flutter 웹뷰 브리지를 통해 딥링크, 외부 링크, 공유받은 상품 URL과 앱 내 화면 이동 연동',
-            '소셜 로그인과 토큰 갱신, 탭 간 인증 정보 동기화를 구현해 웹·앱의 로그인 유지',
-            '쿠폰 목록에 가상 스크롤과 캐시·스크롤 복원을 적용해 목록 탐색 경험 개선',
-            '스탬프 적립, 룰렛, 쿠폰함과 핫딜 커뮤니티 개발',
-            'GitHub Actions 기반 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
-          ],
-          technologies: ['Nuxt4', 'SCSS'],
-        },
-      ],
-    },
-    {
-      company: '인크로스',
-      period: '2023.11 - 2024.07',
-      projects: [
-        {
-          name: 'SK그룹 광고 집행 관리 PoC',
-          url: '',
-          thumbnail: '/resources/images/incross_logo.webp',
-          period: '2024.06 - 2024.06',
-          summary: '광고주 어드민',
-          features: [
-            '광고 집행 정보의 목록·상세·등록·수정·삭제 화면을 개발하고 API 연동',
-            '광고주, 매체, 게재면, 광고비, 게재일 입력 폼에 필수값 검증과 광고 소재 파일 업로드 적용',
-          ],
-          technologies: ['Vue3', 'Scss'],
-        },
-        {
-          name: 'Nboard 광고 리포트 관리',
-          url: '',
-          thumbnail: '/resources/images/incross_logo.webp',
-          period: '2023.11 - 2024.07',
-          summary: '광고주 어드민',
-          features: [
-            'Apache Superset 대시보드와 게스트 토큰 발급 API를 연동해 UA 캠페인 데이터 조회 화면 구현',
-            '리포트 검증에 사용하는 매체 목록을 API 기반으로 전환해 화면에서 관리할 수 있도록 개선',
-            'UA 캠페인 XLSX 파일 업로드와 유형별 파일 확장자 검증 기능 개발',
-            '브랜딩 캠페인 매체의 검색·등록·삭제 및 중복 확인 기능 구현',
-          ],
-          technologies: ['Vue2', 'Scss', 'Apache Superset', 'MySQL'],
-        },
-        {
-          name: 'T Deal 커머스',
-          url: 'https://tdeal.kr/',
-          thumbnail: '/resources/images/tdeal_logo.webp',
-          thumbnail_width: '80px',
-          period: '2023.11 - 2024.07',
-          summary: '이커머스',
-          features: [
-            '숙박 상품의 날짜·인원 선택부터 객실 검색, 가예약, 주문·취소까지 화면과 API 연동',
-            '주문서의 결제수단 UI를 개선하고 휴대폰 결제 및 환불계좌 검증 기능 개발',
-            '상품 옵션 상세보기 팝업을 구현하고 구매 제한·품절·뒤로가기 등 예외 상황 처리',
-            '래플 이벤트와 프로모션 화면을 개발하고 Google Analytics 이벤트 태깅 적용',
-            '관리자용 파트너 페널티 제외 관리 화면과 목록·엑셀 다운로드 기능 개발',
-            'Sentry를 연동해 오류를 수집하고, Hackle을 활용한 기능 A/B 테스트 적용',
-          ],
-          technologies: ['Vue2', 'Scss'],
-        },
-        {
-          name: 'B Deal',
-          url: '',
-          thumbnail: '/resources/images/incross_logo.webp',
-          period: '2023.11 ~ 2024.07',
-          summary: '이커머스 플랫폼',
-          features: [
-            'T Deal API를 기반으로 신규 이커머스 플랫폼의 기반 개발',
-            '홈, 상품 목록·상세, 장바구니, 주문·결제 화면 구현',
-            'DDD 방식의 레이어링 적용',
-          ],
-          technologies: ['Nuxt3', 'Tailwindcss'],
-        },
-      ],
-    },
-    {
-      company: '유젠',
-      period: '2019.12 - 2023.11',
-      projects: [
-        {
-          name: 'ByLynn',
-          url: 'http://bylynn.shop/',
-          thumbnail: '/resources/images/bylynn_logo.webp',
-          period: '2023.01 ~ 2023.11',
-          summary: '이커머스',
-          features: [
-            '프로젝트 리더로서 팀원에게 작업을 분배하고, 기획팀·백엔드팀과 협업 업무 조율',
-            '홈 화면 배너의 SwiperJS를 Embla Carousel로 교체해 첫 로딩 시 흰 화면 노출을 3초 이상에서 1초 이내로 단축',
-            '스켈레톤 UI를 적용해 콘텐츠 로딩 중 레이아웃 이동을 줄이고 CLS 0.001 달성',
-            'Spring Boot의 URL별 HTML 응답 방식을 단일 HTML을 제공하는 SPA 방식으로 전환',
-            'PurgeCSS로 사용하지 않는 CSS를 제거해 스타일 파일 크기 최적화',
-            'Spring Boot로 프론트 서버를 구성하고 Redis로 API 응답 캐싱',
-            '홈페이지·상품 목록·상세·검색·기획전·룩북·어바웃·관심상품·재입고 알림 등 주요 화면 개발',
-            'Vitest를 활용한 컴포넌트 단위 테스트 작성',
-          ],
-          technologies: ['Vue3', 'Spring Boot', 'Scss'],
-        },
-        {
-          name: 'ZEROGRAM',
-          url: 'https://www.zerogram.co.kr/',
-          thumbnail: '/resources/images/zerogram_logo.webp',
-          thumbnail_width: '80px',
-          period: '2021.04 ~ 2023.11',
-          summary: '이커머스',
-          features: [
-            '홈페이지·상품 상세·검색·기획전·룩북·AS 안내·브랜드 스토리 등 주요 쇼핑몰 화면 개발',
-            '마이페이지의 적립금·예치금·관심상품·재입고 알림·배송지 목록 조회 기능 개발',
-            'i18n을 적용해 다국어를 지원하고 Google 스프레드시트와 언어 데이터 동기화',
-            'Spring Boot로 프론트 서버를 구성하고 Redis로 API 응답 캐싱',
-          ],
-          technologies: ['Vue2', 'Spring Boot', 'Scss'],
-        },
-        {
-          name: '페이지 빌더',
-          url: 'https://www.youtube.com/watch?v=KrTqciPRges',
-          thumbnail: '/resources/images/g1_logo.webp',
-          pointColor: '#2C3787',
-          period: '2021.11 ~ 2023.11',
-          summary: '로우코드 웹 에디터',
-          features: [
-            '이벤트 페이지 제작을 위한 로우코드 웹 에디터를 처음부터 끝까지 개발',
-            '페이지 구성 데이터를 프레임워크와 분리해 모델링하고 JSON 형태로 DB에 저장하도록 구현',
-            '페이지 빌더 콘텐츠를 표시하는 @g1cloud/page-builder-viewer 제작',
-            '저장된 JSON을 해석해 Vue 환경에 맞게 렌더링하는 @g1cloud/page-builder-vue-renderer 제작',
-          ],
-          technologies: ['Vue2', 'Spring Boot', 'Scss'],
-        },
-        {
-          name: 'G1 Front',
-          url: '',
-          thumbnail: '/resources/images/g1_logo.webp',
-          pointColor: '#2C3787',
-          summary: '보일러 플레이트',
-          period: '2019.12 ~ 2023.11',
-          features: [
-            '이커머스 프로젝트의 코드 베이스이자 솔루션 샘플 페이지로 활용되는 G1 Front 개발',
-            '홈페이지·상품 상세·검색·기획전·룩북·마이페이지 등 공통 쇼핑몰 화면 및 기능 개발',
-            '사내 공통 UI 라이브러리 @g1cloud/vue-ui 개발 참여',
-            'i18n을 적용해 다국어를 지원하고 Google 스프레드시트와 언어 데이터 동기화',
-            'Spring Boot로 프론트 서버를 구성하고 Redis로 API 응답 캐싱',
-            'Jest를 활용한 컴포넌트 단위 테스트 작성',
-          ],
-          technologies: ['Vue2', 'Vue3', 'Spring Boot', 'Scss'],
-        },
-      ],
-    },
-  ]
+  const companies: { company: string; period: string; projects: Project[] }[] =
+    [
+      {
+        company: '크리에이블',
+        period: '2024.08 -',
+        projects: [
+          {
+            name: 'Asked',
+            url: 'https://asked.kr/',
+            thumbnail: '/resources/images/asked_logo.webp',
+            thumbnail_width: '80px',
+            period: '2026.05 -',
+            summary: '익명 소통 커뮤니티',
+            features: [
+              '프로젝트 초기 설정부터 운영 배포까지 담당',
+              'Nuxt 2 기반 서비스를 Nuxt 4로 재구축하며 로그인 유지와 미발견 오류에 대비하기 위해 점진적인 트래픽 전환 제안',
+              '로드밸런싱으로 트래픽을 단계적으로 전환하고 Microsoft Clarity·Google Analytics·서버 로그로 서비스 상태 모니터링',
+              'EC2 인스턴스 4대에서 Cloudflare Pages로 프론트엔드 배포 환경을 이전해 운영비를 90% 절감',
+              '가상 스크롤을 적용해 모바일 화면 처리와 발열 문제 개선',
+              '웹소켓 기반 채팅 화면을 개발하고 웹뷰 브리지를 통해 앱과 연동',
+              'GitHub Actions를 활용한 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
+              'i18n을 적용해 다국어를 지원하고, Google 스프레드시트와 메시지 키를 동기화',
+              '디자인 토큰을 적용 및 다크 모드 지원',
+              'Go(Fiber) 기반 API 서버에서 미디어 업로드 및 게시글 작성 API 구현',
+            ],
+            technologies: ['Nuxt4', 'Tailwindcss', 'Go', 'MySQL'],
+          },
+          {
+            name: '짤스튜디오',
+            url: 'https://zzal.studio/',
+            thumbnail: '/resources/images/zzal_logo.webp',
+            period: '2024.08 ~',
+            summary: '수익창출 플랫폼',
+            features: [
+              'AI 보이스 기반 TTS 편집 도구에서 스크립트 편집, 보이스 설정, 프로젝트 관리 화면과 API 연동 개발',
+              '대형 라이브러리 청크 분리와 SSR 환경의 hydration 불일치·초기 렌더링 오류 개선',
+              'ECS에서 Cloudflare Pages로 프론트엔드 배포 환경을 이전해 운영 과정을 개선하고 비용 최적화',
+              'YouTube·다음 채널별 실적 대시보드와 빠른 정산·출금 화면 개발',
+              '카카오 숏폼 크리에이터 인증, 채널 조회 및 신청 흐름 연동',
+              '크리에이터 광고 캠페인 참여 기능과 프로모션 랜딩 페이지 개발',
+              'Rust(Axum) 기반 API 서버 재구축과 EC2에서 ECS·Fargate로의 서버 이전에 참여',
+            ],
+            technologies: ['Nuxt3', 'Nuxt4', 'Rust'],
+          },
+          {
+            name: 'MCN 전용 짤스튜디오',
+            url: 'https://zzal.studio/',
+            thumbnail: '/resources/images/zzal_logo.webp',
+            period: '2024.08 ~ 2025.10',
+            summary: '수익창출 플랫폼',
+            features: [
+              '프로젝트 초기 설정부터 운영 배포까지 담당',
+              '짤스튜디오 API를 연동해 로그인·정산·채널 인증 및 채널·멤버 관리 기능 개발',
+              '디자인 토큰을 적용해 화면 스타일 구성',
+            ],
+            technologies: ['Nuxt3', 'Tailwindcss'],
+          },
+          {
+            name: '사운드아카이브',
+            url: 'https://sound-archive.cloud/',
+            thumbnail: '/resources/images/sound_archive.webp',
+            thumbnail_width: '80px',
+            period: '2026.05 ~ 2026.08',
+            summary: '음원 서비스',
+            features: [
+              '프로젝트 초기 설정부터 운영 배포까지 담당',
+              '음원 재생 UI와 채널 인증·구독 결제 기능 개발',
+              'Google OAuth를 연동하고 사용자 인증 흐름 구현',
+              'GitHub Actions를 활용한 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
+              'i18n을 적용해 다국어를 지원하고, Google 스프레드시트와 메시지 키를 동기화',
+            ],
+            technologies: ['Nuxt4', 'Tailwindcss'],
+          },
+          {
+            name: '고고고',
+            url: 'http://getstar.kr/',
+            thumbnail: '/resources/images/gogogo_logo.webp',
+            thumbnail_width: '80px',
+            period: '2025.06 ~ 2026.09',
+            summary: '리워드 적립 서비스',
+            features: [
+              '프로젝트 초기 설정부터 운영 배포까지 담당',
+              'Flutter 웹뷰 브리지를 통해 딥링크, 외부 링크, 공유받은 상품 URL과 앱 내 화면 이동 연동',
+              '소셜 로그인과 토큰 갱신, 탭 간 인증 정보 동기화를 구현해 웹·앱의 로그인 유지',
+              '쿠폰 목록에 가상 스크롤과 캐시·스크롤 복원을 적용해 목록 탐색 경험 개선',
+              '스탬프 적립, 룰렛, 쿠폰함과 핫딜 커뮤니티 개발',
+              'GitHub Actions 기반 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
+            ],
+            technologies: ['Nuxt4', 'SCSS'],
+          },
+        ],
+      },
+      {
+        company: '인크로스',
+        period: '2023.11 - 2024.07',
+        projects: [
+          {
+            name: 'T Deal 커머스',
+            url: 'https://tdeal.kr/',
+            thumbnail: '/resources/images/tdeal_logo.webp',
+            thumbnail_width: '80px',
+            period: '2023.11 - 2024.07',
+            summary: '이커머스',
+            features: [
+              '숙박 상품의 날짜·인원 선택부터 객실 검색, 가예약, 주문·취소까지 화면과 API 연동',
+              '주문서의 결제수단 UI를 개선하고 휴대폰 결제 및 환불계좌 검증 기능 개발',
+              '상품 옵션 상세보기 팝업을 구현하고 구매 제한·품절·뒤로가기 등 예외 상황 처리',
+              '래플 이벤트와 프로모션 화면을 개발하고 Google Analytics 이벤트 태깅 적용',
+              '관리자용 파트너 페널티 제외 관리 화면과 목록·엑셀 다운로드 기능 개발',
+              'Sentry를 연동해 오류를 수집하고, Hackle을 활용한 기능 A/B 테스트 적용',
+            ],
+            technologies: ['Vue2', 'Scss'],
+          },
+          {
+            name: 'B Deal',
+            url: '',
+            thumbnail: '/resources/images/incross_logo.webp',
+            period: '2023.11 ~ 2024.07',
+            summary: '이커머스 플랫폼',
+            features: [
+              'T Deal API를 기반으로 신규 이커머스 플랫폼의 기반 개발',
+              '홈, 상품 목록·상세, 장바구니, 주문·결제 화면 구현',
+              'DDD 방식의 레이어링 적용',
+            ],
+            technologies: ['Nuxt3', 'Tailwindcss'],
+          },
+          {
+            name: 'SK그룹 광고 집행 관리 PoC',
+            url: '',
+            thumbnail: '/resources/images/incross_logo.webp',
+            period: '2024.06 - 2024.06',
+            summary: '광고주 어드민',
+            features: [
+              '광고 집행 정보의 목록·상세·등록·수정·삭제 화면을 개발하고 API 연동',
+              '광고주, 매체, 게재면, 광고비, 게재일 입력 폼에 필수값 검증과 광고 소재 파일 업로드 적용',
+            ],
+            technologies: ['Vue3', 'Scss'],
+          },
+          {
+            name: 'Nboard 광고 리포트 관리',
+            url: '',
+            thumbnail: '/resources/images/incross_logo.webp',
+            period: '2023.11 - 2024.07',
+            summary: '광고주 어드민',
+            features: [
+              'Apache Superset 대시보드와 게스트 토큰 발급 API를 연동해 UA 캠페인 데이터 조회 화면 구현',
+              '리포트 검증에 사용하는 매체 목록을 API 기반으로 전환해 화면에서 관리할 수 있도록 개선',
+              'UA 캠페인 XLSX 파일 업로드와 유형별 파일 확장자 검증 기능 개발',
+              '브랜딩 캠페인 매체의 검색·등록·삭제 및 중복 확인 기능 구현',
+            ],
+            technologies: ['Vue2', 'Scss', 'Apache Superset', 'MySQL'],
+          },
+        ],
+      },
+      {
+        company: '유젠',
+        period: '2019.12 - 2023.11',
+        projects: [
+          {
+            name: 'ByLynn',
+            url: 'http://bylynn.shop/',
+            thumbnail: '/resources/images/bylynn_logo.webp',
+            period: '2023.01 ~ 2023.11',
+            summary: '이커머스',
+            features: [
+              '프로젝트 리더로서 팀원에게 작업을 분배하고, 기획팀·백엔드팀과 협업 업무 조율',
+              '홈 화면 배너의 SwiperJS를 Embla Carousel로 교체해 첫 로딩 시 흰 화면 노출을 3초 이상에서 1초 이내로 단축',
+              '스켈레톤 UI를 적용해 콘텐츠 로딩 중 레이아웃 이동을 줄이고 CLS 0.001 달성',
+              'Spring Boot의 URL별 HTML 응답 방식을 단일 HTML을 제공하는 SPA 방식으로 전환',
+              'PurgeCSS로 사용하지 않는 CSS를 제거해 스타일 파일 크기 최적화',
+              'Spring Boot로 프론트 서버를 구성하고 Redis로 API 응답 캐싱',
+              '홈페이지·상품 목록·상세·검색·기획전·룩북·어바웃·관심상품·재입고 알림 등 주요 화면 개발',
+              'Vitest를 활용한 컴포넌트 단위 테스트 작성',
+            ],
+            technologies: ['Vue3', 'Spring Boot', 'Scss'],
+          },
+          {
+            name: 'ZEROGRAM',
+            url: 'https://www.zerogram.co.kr/',
+            thumbnail: '/resources/images/zerogram_logo.webp',
+            thumbnail_width: '80px',
+            period: '2021.04 ~ 2023.11',
+            summary: '이커머스',
+            features: [
+              '홈페이지·상품 상세·검색·기획전·룩북·AS 안내·브랜드 스토리 등 주요 쇼핑몰 화면 개발',
+              '마이페이지의 적립금·예치금·관심상품·재입고 알림·배송지 목록 조회 기능 개발',
+              'i18n을 적용해 다국어를 지원하고 Google 스프레드시트와 언어 데이터 동기화',
+              'Spring Boot로 프론트 서버를 구성하고 Redis로 API 응답 캐싱',
+            ],
+            technologies: ['Vue2', 'Spring Boot', 'Scss'],
+          },
+          {
+            name: '페이지 빌더',
+            url: 'https://www.youtube.com/watch?v=KrTqciPRges',
+            thumbnail: '/resources/images/g1_logo.webp',
+            pointColor: '#2C3787',
+            period: '2021.11 ~ 2023.11',
+            summary: '로우코드 웹 에디터',
+            features: [
+              '이벤트 페이지 제작을 위한 로우코드 웹 에디터를 처음부터 끝까지 개발',
+              '페이지 구성 데이터를 프레임워크와 분리해 모델링하고 JSON 형태로 DB에 저장하도록 구현',
+              '페이지 빌더 콘텐츠를 표시하는 @g1cloud/page-builder-viewer 제작',
+              '저장된 JSON을 해석해 Vue 환경에 맞게 렌더링하는 @g1cloud/page-builder-vue-renderer 제작',
+            ],
+            technologies: ['Vue2', 'Spring Boot', 'Scss'],
+          },
+          {
+            name: 'G1 Front',
+            url: '',
+            thumbnail: '/resources/images/g1_logo.webp',
+            pointColor: '#2C3787',
+            summary: '보일러 플레이트',
+            period: '2019.12 ~ 2023.11',
+            features: [
+              '이커머스 프로젝트의 코드 베이스이자 솔루션 샘플 페이지로 활용되는 G1 Front 개발',
+              '홈페이지·상품 상세·검색·기획전·룩북·마이페이지 등 공통 쇼핑몰 화면 및 기능 개발',
+              '사내 공통 UI 라이브러리 @g1cloud/vue-ui 개발 참여',
+              'i18n을 적용해 다국어를 지원하고 Google 스프레드시트와 언어 데이터 동기화',
+              'Spring Boot로 프론트 서버를 구성하고 Redis로 API 응답 캐싱',
+              'Jest를 활용한 컴포넌트 단위 테스트 작성',
+            ],
+            technologies: ['Vue2', 'Vue3', 'Spring Boot', 'Scss'],
+          },
+        ],
+      },
+    ]
   const projects = companies.flatMap((company) => company.projects)
 
   const sideProjects = [
+    {
+      name: '다꾸다꾸',
+      url: 'https://dakkudakku.com/ko',
+      thumbnail: '/resources/images/dakkudakku_logo.webp',
+      pointColor: '#fdfcf8',
+      summary: '커뮤니티',
+      features: [
+        '이미지 편집기능',
+        '소켓을 사용한 채팅기능',
+        '플레이스토어 출시',
+        '앱스토어 출시',
+      ],
+      technologies: [
+        'SvelteKit',
+        'Tailwindcss',
+        'Supabase',
+        'Android',
+        'Swift',
+      ],
+    },
+    {
+      name: 'Urlala',
+      url: 'https://urlala.dev/ko',
+      thumbnail: '/resources/images/urlala_logo.webp',
+      summary: '북마크 관리',
+      pointColor: '#CFEAFC',
+      features: [
+        '크롬 확장프로그램 연동',
+        '플레이스토어 출시',
+        '앱스토어 출시',
+      ],
+      technologies: [
+        'SvelteKit',
+        'Tailwindcss',
+        'Supabase',
+        'Flutter',
+        'NestJS',
+      ],
+    },
+    {
+      name: 'Just Pixel Studio',
+      url: 'https://justpixelstudio.com/',
+      thumbnail: '/resources/images/justpixelstudio_logo.webp',
+      summary: '도트 그림판',
+      features: ['이미지 편집 기능', '연속된 이미지 재생 기능'],
+      technologies: ['Nuxt4', 'Tailwindcss', 'Supabase', 'Flutter'],
+    },
+    {
+      name: 'Alarmoku',
+      url: 'https://alarmoku.com/landing',
+      thumbnail: '/resources/images/alarmoku_logo.webp',
+      pointColor: '#3091D2',
+      summary: '알람 앱',
+      features: [
+        'PWA 오프라인 모드',
+        '지역별 오늘의 날씨 기능',
+        '플레이스토어 출시',
+      ],
+      technologies: ['SvelteKit', 'Tailwindcss', 'NestJS', 'Flutter'],
+    },
     {
       name: 'Markup Manager',
       url: 'https://zabefofoon.github.io/mm-embedded/',
@@ -361,66 +424,6 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
         '플레이스토어 출시',
       ],
       technologies: ['Nuxt3', 'Phaser', 'Tailwindcss', 'Flutter'],
-    },
-    {
-      name: 'Just Pixel Studio',
-      url: 'https://justpixelstudio.com/',
-      thumbnail: '/resources/images/justpixelstudio_logo.webp',
-      summary: '도트 그림판',
-      features: ['이미지 편집 기능', '연속된 이미지 재생 기능'],
-      technologies: ['Nuxt4', 'Tailwindcss', 'Supabase', 'Flutter'],
-    },
-    {
-      name: 'Alarmoku',
-      url: 'https://alarmoku.com/landing',
-      thumbnail: '/resources/images/alarmoku_logo.webp',
-      pointColor: '#3091D2',
-      summary: '알람 앱',
-      features: [
-        'PWA 오프라인 모드',
-        '지역별 오늘의 날씨 기능',
-        '플레이스토어 출시',
-      ],
-      technologies: ['SvelteKit', 'Tailwindcss', 'NestJS', 'Flutter'],
-    },
-    {
-      name: 'Urlala',
-      url: 'https://urlala.dev/ko',
-      thumbnail: '/resources/images/urlala_logo.webp',
-      summary: '북마크 관리',
-      pointColor: '#CFEAFC',
-      features: [
-        '크롬 확장프로그램 연동',
-        '플레이스토어 출시',
-        '앱스토어 출시',
-      ],
-      technologies: [
-        'SvelteKit',
-        'Tailwindcss',
-        'Supabase',
-        'Flutter',
-        'NestJS',
-      ],
-    },
-    {
-      name: '다꾸다꾸',
-      url: 'https://dakkudakku.com/ko',
-      thumbnail: '/resources/images/dakkudakku_logo.webp',
-      pointColor: '#fdfcf8',
-      summary: '커뮤니티',
-      features: [
-        '이미지 편집기능',
-        '소켓을 사용한 채팅기능',
-        '플레이스토어 출시',
-        '앱스토어 출시',
-      ],
-      technologies: [
-        'SvelteKit',
-        'Tailwindcss',
-        'Supabase',
-        'Android',
-        'Swift',
-      ],
     },
   ]
 
@@ -626,79 +629,126 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
                 <TechnologyChart technologies={technologies} />
               </Suspense>
               {companies.map(({ company, period, projects }) => (
-                <section key={company} className="flex flex-col gap-4 mt-5 first:mt-0">
+                <section
+                  key={company}
+                  className="mt-5 flex flex-col gap-4 first:mt-0"
+                >
                   <h3 className="mt-6 text-xl font-bold first:mt-0">
                     {company}{' '}
                     <span className="text-sm font-normal text-gray-500">
                       {period}
                     </span>
                   </h3>
-                  {projects.map((project) => (
-                    <article
-                      key={project.name}
-                      className="relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 sm:flex-row"
-                    >
+                  {projects
+                    .slice(
+                      0,
+                      expandedCompanies.includes(company) ? undefined : 2,
+                    )
+                    .map((project, index) => (
                       <div
-                        className="flex w-full items-center justify-center px-5 py-5 sm:max-w-50 sm:py-0"
-                        style={{
-                          background:
-                            project.pointColor || 'var(--color-blue-50)',
-                        }}
+                        key={project.name}
+                        className={
+                          index === 1 && !expandedCompanies.includes(company)
+                            ? 'relative h-36 overflow-hidden rounded-2xl'
+                            : undefined
+                        }
                       >
-                        {project.thumbnail && (
-                          <img
-                            src={project.thumbnail}
-                            alt={project.name}
-                            className="h-auto max-h-16 max-w-40 object-contain sm:max-h-none"
-                            style={{ width: project.thumbnail_width ?? '100%' }}
-                          />
-                        )}
-                      </div>
-                      <div className="border-t border-gray-200 px-4 py-2 sm:border-t-0 sm:border-l">
-                        <div className="mt-1 text-xs text-gray-500 sm:text-[11px]">
-                          <span className="text-xs text-gray-500">
-                            {project.summary}
-                          </span>
-                          ·<span>{project.period}</span>
-                        </div>
-                        <h4 className="font-semibold sm:font-normal">
-                          {project.name}
-                        </h4>
-
-                        <ul className="mt-2 list-none space-y-1 p-0 text-sm text-pretty break-keep text-gray-800">
-                          {project.features.map((feature) => (
-                            <li
-                              key={feature}
-                              className="flex gap-1 before:content-['·']"
-                            >
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-                        <ul className="mt-4 flex list-none flex-wrap gap-1.5 p-0 text-xs">
-                          {project.technologies.map((technology) => (
-                            <li
-                              key={technology}
-                              className={`technology-badge rounded-full px-1.5 py-0.5 ${technologyColors[technology] ?? 'bg-gray-100 text-gray-700'}`}
-                            >
-                              {technology}
-                            </li>
-                          ))}
-                        </ul>
-                        {project.url && (
-                          <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`${project.name} 상세 보기 (새 창)`}
-                            className="mt-3 inline-block text-sm font-medium text-blue-600 hover:underline"
+                        <article
+                          aria-hidden={
+                            index === 1 && !expandedCompanies.includes(company)
+                              ? true
+                              : undefined
+                          }
+                          inert={
+                            index === 1 && !expandedCompanies.includes(company)
+                              ? true
+                              : undefined
+                          }
+                          className="relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 sm:flex-row"
+                        >
+                          <div
+                            className="flex w-full items-center justify-center px-5 py-5 sm:max-w-50 sm:py-0"
+                            style={{
+                              background:
+                                project.pointColor || 'var(--color-blue-50)',
+                            }}
                           >
-                            상세 보기 →
-                          </a>
-                        )}
+                            {project.thumbnail && (
+                              <img
+                                src={project.thumbnail}
+                                alt={project.name}
+                                className="h-auto max-h-16 max-w-40 object-contain sm:max-h-none"
+                                style={{
+                                  width: project.thumbnail_width ?? '100%',
+                                }}
+                              />
+                            )}
+                          </div>
+                          <div className="border-t border-gray-200 px-4 py-2 sm:border-t-0 sm:border-l">
+                            <div className="mt-1 text-xs text-gray-500 sm:text-[11px]">
+                              <span className="text-xs text-gray-500">
+                                {project.summary}
+                              </span>
+                              ·<span>{project.period}</span>
+                            </div>
+                            <h4 className="font-semibold sm:font-normal">
+                              {project.name}
+                            </h4>
+
+                            <ul className="mt-2 list-none space-y-1 p-0 text-sm text-pretty break-keep text-gray-800">
+                              {project.features.map((feature) => (
+                                <li
+                                  key={feature}
+                                  className="flex gap-1 before:content-['·']"
+                                >
+                                  {feature}
+                                </li>
+                              ))}
+                            </ul>
+                            <ul className="mt-4 flex list-none flex-wrap gap-1.5 p-0 text-xs">
+                              {project.technologies.map((technology) => (
+                                <li
+                                  key={technology}
+                                  className={`technology-badge rounded-full px-1.5 py-0.5 ${technologyColors[technology] ?? 'bg-gray-100 text-gray-700'}`}
+                                >
+                                  {technology}
+                                </li>
+                              ))}
+                            </ul>
+                            {project.url && (
+                              <a
+                                href={project.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${project.name} 상세 보기 (새 창)`}
+                                className="mt-3 inline-block text-sm font-medium text-blue-600 hover:underline"
+                              >
+                                상세 보기 →
+                              </a>
+                            )}
+                          </div>
+                        </article>
+                        {index === 1 &&
+                          !expandedCompanies.includes(company) && (
+                            <div className="absolute inset-0 flex items-end justify-center bg-linear-to-b from-transparent via-blue-50/75 to-blue-50 pb-2">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedCompanies((current) => [
+                                    ...current,
+                                    company,
+                                  ])
+                                }
+                                aria-label={`${company} 프로젝트 모두 펼치기`}
+                                className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition-colors hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+                              >
+                                프로젝트 더 보기{' '}
+                                <ChevronDown size={16} aria-hidden="true" />
+                              </button>
+                            </div>
+                          )}
                       </div>
-                    </article>
-                  ))}
+                    ))}
                 </section>
               ))}
             </div>
@@ -713,7 +763,7 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
             <h2 className="mx-auto mb-8 max-w-240 text-2xl font-bold tracking-tight">
               개인 프로젝트
             </h2>
-            <div className="mx-auto grid max-w-240 grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+            <div className="mx-auto flex max-w-240 snap-x snap-mandatory gap-3 overflow-x-auto pb-3 sm:grid sm:snap-none sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))] sm:overflow-visible sm:pb-0 md:gap-4">
               {sideProjects.map((project) => (
                 <a
                   key={project.name}
@@ -721,7 +771,7 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${project.name} 상세 보기 (새 창)`}
-                  className="relative flex flex-col overflow-hidden rounded-2xl border border-gray-200"
+                  className="relative flex w-[min(65vw,280px)] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-gray-200 sm:w-auto"
                 >
                   <div
                     className="flex h-[104px] w-full items-center justify-center px-5 py-5 sm:aspect-square sm:h-auto sm:p-10"
