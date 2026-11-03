@@ -49,6 +49,13 @@ button {
 }
 
 @supports (animation-timeline: view()) {
+  @media (max-width: 639px) {
+    .scroll-opacity {
+      animation-timeline: view();
+      animation-range: exit 25% exit 100%;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .contact-reveal {
       animation: contact-appear linear both;
