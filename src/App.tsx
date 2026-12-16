@@ -16,6 +16,7 @@ type Project = {
   summary: string
   period: string
   features: string[]
+  featureGroups?: { title: string; items: { label: string; description: string }[] }[]
   technologies: string[]
 }
 
@@ -109,28 +110,41 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
     [
       {
         company: '크리에이블',
-        period: '2024.08 -',
+        period: '2024.08 ~',
         projects: [
           {
             name: 'Asked',
             url: 'https://asked.kr/',
             thumbnail: '/resources/images/asked_logo.webp',
             thumbnail_width: '80px',
-            period: '2026.05 -',
+            period: '2026.05 ~',
             summary: '익명 소통 커뮤니티',
-            features: [
-              '프로젝트 초기 설정부터 운영 배포까지 담당',
-              'Nuxt 2 기반 서비스를 Nuxt 4로 재구축하며 로그인 유지와 미발견 오류에 대비하기 위해 점진적인 트래픽 전환 제안',
-              '로드밸런싱으로 트래픽을 단계적으로 전환하고 Microsoft Clarity·Google Analytics·서버 로그로 서비스 상태 모니터링',
-              'EC2 인스턴스 4대에서 Cloudflare Pages로 프론트엔드 배포 환경을 이전해 운영비를 90% 절감',
-              '가상 스크롤을 적용해 모바일 화면 처리와 발열 문제 개선',
-              '웹소켓 기반 채팅 화면을 개발하고 웹뷰 브리지를 통해 앱과 연동',
-              'GitHub Actions를 활용한 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
-              'i18n을 적용해 다국어를 지원하고, Google 스프레드시트와 메시지 키를 동기화',
-              '디자인 토큰을 적용 및 다크 모드 지원',
-              'Go(Fiber) 기반 API 서버에서 미디어 업로드 및 게시글 작성 API 구현',
+            features: [],
+            featureGroups: [
+              {
+                title: '서비스 전환과 운영',
+                items: [
+                  { label: '프론트엔드 마이그레이션 및 점진적 전환', description: 'Nuxt 2 서비스를 Nuxt 4로 재구축하고 Cloudflare 로드 밸런서로 트래픽을 10%·50%·100% 단계로 전환하며 안정성 모니터링' },
+                  { label: '모니터링 및 운영비 절감', description: 'Google Analytics·Microsoft Clarity·서버 로그로 서비스 상태를 확인하고, 프론트엔드를 EC2 4대에서 Cloudflare Pages로 이전해 운영비 90% 절감' },
+                ],
+              },
+              {
+                title: '게시글 활성화 및 노출 집계',
+                items: [
+                  { label: '조회수 기반 푸시 알림', description: '일정 조회수 달성 시 작성자에게 알림을 보내는 기능을 먼저 제안하고 AI를 활용해 Rust(Axum) 집계 서버 구현 · 배포 전주 대비 푸시 알림 클릭 수 30% 증가' },
+                  { label: '노출 집계 서버 운영', description: '일부 데이터 누락을 허용하는 조건에서 노출 데이터를 메모리에 모아 1분마다 Aurora MySQL에 일괄 반영 · DAU 11만~15만 명 규모 서비스의 집계 서버를 단일 EC2에서 월 약 $7로 운영' },
+                  { label: '반응률 기반 추천 API', description: 'AI를 활용해 노출 대비 반응률 기반 추천 API를 개발하고, 사진이나 긴 글에 반응이 좋은 경향을 관찰해 신규 게시글 추천 기준 제안' },
+                ],
+              },
+              {
+                title: '개발 자동화 및 사용자 경험 개선',
+                items: [
+                  { label: '환경별 배포 자동화', description: 'GitHub Actions로 개발 환경은 사내 자체 호스팅 러너에서 빌드·배포하고, 운영 환경은 GitHub 러너에서 빌드 후 S3·SSM을 거쳐 EC2에 배포' },
+                  { label: '모바일 화면 개선 및 앱 연동', description: '가상 스크롤로 모바일 화면 처리와 발열을 개선하고, 웹소켓 채팅을 웹뷰 브리지로 앱에 연동' },
+                ],
+              },
             ],
-            technologies: ['Nuxt4', 'Tailwindcss', 'Go', 'MySQL'],
+            technologies: ['Nuxt4', 'Tailwindcss', 'Go', 'Rust', 'MySQL'],
           },
           {
             name: '짤스튜디오',
@@ -139,24 +153,25 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
             period: '2024.08 ~',
             summary: '수익창출 플랫폼',
             features: [
-              'AI 보이스 기반 TTS 편집 도구에서 스크립트 편집, 보이스 설정, 프로젝트 관리 화면과 API 연동 개발',
-              '대형 라이브러리 청크 분리와 SSR 환경의 hydration 불일치·초기 렌더링 오류 개선',
-              'ECS에서 Cloudflare Pages로 프론트엔드 배포 환경을 이전해 운영 과정을 개선하고 비용 최적화',
-              'YouTube·다음 채널별 실적 대시보드와 빠른 정산·출금 화면 개발',
-              '카카오 숏폼 크리에이터 인증, 채널 조회 및 신청 흐름 연동',
-              '크리에이터 광고 캠페인 참여 기능과 프로모션 랜딩 페이지 개발',
-              'Rust(Axum) 기반 API 서버 재구축과 EC2에서 ECS·Fargate로의 서버 이전에 참여',
+              'Nuxt 3에서 Nuxt 4로 업데이트한 뒤 프론트엔드를 Cloudflare Pages로 이전하고, 기존 t4g.large EC2 4대를 종료해 프론트엔드 월 운영 비용 약 $270에서 $0으로 절감',
+              '페이지별 Open Graph 정보가 동적으로 표시돼야 하는데 서비스 공통 정보만 노출되는 문제를 확인하고, 웹뷰 설정을 위한 NuxtPage의 v-if를 앱에서만 적용해 페이지별 제목·이미지 미리보기 복구',
+              '음성 생성·순차 재생·타임라인·오류 등 상태가 복잡한 TTS 편집 화면에서 스크립트 처리 로직을 composable로 분리해 UI 코드의 가독성 개선',
+              '주니어 개발자의 반복적인 코드리뷰 지적을 줄이기 위해 ESLint와 Conventional Commits 도입을 제안하고 직접 설정·적용해 반복 리뷰 지적 감소',
+              'YouTube·다음 실적 대시보드의 복잡한 차트·테이블 코드를 컴포넌트로 분리하도록 제안하고, 직접 작업하며 주니어 개발자에게 분리 방법 가이드',
+              '카카오 숏폼 크리에이터 인증·신청, 광고 캠페인 참여 기능 및 프로모션 랜딩 페이지 개발',
             ],
-            technologies: ['Nuxt3', 'Nuxt4', 'Rust'],
+            technologies: ['Nuxt3', 'Nuxt4'],
           },
           {
             name: 'MCN 전용 짤스튜디오',
             url: 'https://zzal.studio/',
             thumbnail: '/resources/images/zzal_logo.webp',
             period: '2024.08 ~ 2025.10',
-            summary: '수익창출 플랫폼',
+            summary: 'MCN 전용 크리에이터 관리 서비스',
             features: [
-              '프로젝트 초기 설정부터 운영 배포까지 담당',
+              '기존 짤스튜디오의 멤버 관리 기능을 분리한 MCN 전용 서비스의 프론트엔드 구축부터 운영 배포까지 주도',
+              '누락된 멤버 관리 설정 흐름과 빈 상태 화면을 발견하고 직접 화면을 만들어 기획·디자인·백엔드 담당자에게 제안해 서비스에 반영',
+              '스켈레톤 UI와 API 오류 처리를 적용해 데이터 로딩·실패 상황에 대응',
               '짤스튜디오 API를 연동해 로그인·정산·채널 인증 및 채널·멤버 관리 기능 개발',
               '디자인 토큰을 적용해 화면 스타일 구성',
             ],
@@ -168,13 +183,14 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
             thumbnail: '/resources/images/sound_archive.webp',
             thumbnail_width: '80px',
             period: '2026.05 ~ 2026.08',
-            summary: '음원 서비스',
+            summary: '크리에이터를 위한 BGM 다운로드 구독 서비스',
             features: [
-              '프로젝트 초기 설정부터 운영 배포까지 담당',
-              '음원 재생 UI와 채널 인증·구독 결제 기능 개발',
-              'Google OAuth를 연동하고 사용자 인증 흐름 구현',
+              '프론트엔드 초기 구축부터 배포까지 주도하고, 동료 개발자에게 작업을 배분하며 기획·디자인·백엔드 담당자와 협업',
+              '짤스튜디오 이벤트 구독권 지급 과정에서 양쪽 서비스의 토큰 유효성을 확인하고, 기획에 없던 로그인·기존 로그인 사용자 흐름을 제안해 반영',
+              '이벤트마다 부트페이에 상품을 등록해야 하는 부담을 예상해, API에서 구독권 유형으로 처리하는 방안을 백엔드 개발자에게 제안해 반영',
+              '음원 재생 UI, 채널 인증·구독 결제 기능과 Google OAuth 로그인 개발',
               'GitHub Actions를 활용한 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
-              'i18n을 적용해 다국어를 지원하고, Google 스프레드시트와 메시지 키를 동기화',
+              'i18n을 적용하고 Google 스프레드시트와 메시지 키를 동기화해 다국어 지원',
             ],
             technologies: ['Nuxt4', 'Tailwindcss'],
           },
@@ -184,14 +200,14 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
             thumbnail: '/resources/images/gogogo_logo.webp',
             thumbnail_width: '80px',
             period: '2025.06 ~ 2026.09',
-            summary: '리워드 적립 서비스',
+            summary: '쿠팡 구매에 따른 스티커 적립·기프티콘 교환 서비스',
             features: [
-              '프로젝트 초기 설정부터 운영 배포까지 담당',
-              'Flutter 웹뷰 브리지를 통해 딥링크, 외부 링크, 공유받은 상품 URL과 앱 내 화면 이동 연동',
-              '소셜 로그인과 토큰 갱신, 탭 간 인증 정보 동기화를 구현해 웹·앱의 로그인 유지',
-              '쿠폰 목록에 가상 스크롤과 캐시·스크롤 복원을 적용해 목록 탐색 경험 개선',
-              '스탬프 적립, 룰렛, 쿠폰함과 핫딜 커뮤니티 개발',
-              'GitHub Actions 기반 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
+              '기획 문서 없이 임원에게 들은 화면별 기능·스티커 적립 규칙·기프티콘 교환 흐름을 정리해 팀원들과 공유',
+              '프론트엔드 초기 설정과 Cloudflare Pages 배포를 맡고, 주니어 개발자에게 작업을 배분하며 함께 기능 개발',
+              'Flutter 웹뷰 브리지로 딥링크·외부 링크·공유받은 상품 URL을 처리하고 웹과 앱 간 이동 연동',
+              '앱 강제 종료 후 로그인이 풀리는 문제를 테스트로 발견하고, 앱 개발자에게 쿠키 저장·복원 브리지를 제안해 재실행 시 로그인 상태 유지',
+              '무한 스크롤 상품 목록에 가상 스크롤을 적용하고, 상세 화면에서 돌아올 때 목록 데이터와 스크롤 위치를 복원해 탐색 흐름 유지',
+              'GitHub Actions로 자동 버전 관리와 사용자 행동 이벤트 로깅 구성',
             ],
             technologies: ['Nuxt4', 'SCSS'],
           },
@@ -199,14 +215,14 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
       },
       {
         company: '인크로스',
-        period: '2023.11 - 2024.07',
+        period: '2023.11 ~ 2024.07',
         projects: [
           {
             name: 'T Deal 커머스',
             url: 'https://tdeal.kr/',
             thumbnail: '/resources/images/tdeal_logo.webp',
             thumbnail_width: '80px',
-            period: '2023.11 - 2024.07',
+            period: '2023.11 ~ 2024.07',
             summary: '이커머스',
             features: [
               '숙박 상품의 날짜·인원 선택부터 객실 검색, 가예약, 주문·취소까지 화면과 API 연동',
@@ -235,7 +251,7 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
             name: 'SK그룹 광고 집행 관리 PoC',
             url: '',
             thumbnail: '/resources/images/incross_logo.webp',
-            period: '2024.06 - 2024.06',
+            period: '2024.06 ~ 2024.06',
             summary: '광고주 어드민',
             features: [
               '광고 집행 정보의 목록·상세·등록·수정·삭제 화면을 개발하고 API 연동',
@@ -247,7 +263,7 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
             name: 'Nboard 광고 리포트 관리',
             url: '',
             thumbnail: '/resources/images/incross_logo.webp',
-            period: '2023.11 - 2024.07',
+            period: '2023.11 ~ 2024.07',
             summary: '광고주 어드민',
             features: [
               'Apache Superset 대시보드와 게스트 토큰 발급 API를 연동해 UA 캠페인 데이터 조회 화면 구현',
@@ -261,7 +277,7 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
       },
       {
         company: '유젠',
-        period: '2019.12 - 2023.11',
+        period: '2019.12 ~ 2023.11',
         projects: [
           {
             name: 'ByLynn',
@@ -691,10 +707,22 @@ Nuxt 2 서비스를 Nuxt 4로 재구축하며 트래픽을 점진적으로 전�
                               </span>
                               ·<span>{project.period}</span>
                             </div>
-                            <h4 className="font-semibold sm:font-normal">
+                            <h4 className="font-semibold text-lg">
                               {project.name}
                             </h4>
 
+                            {project.featureGroups?.map(({ title, items }) => (
+                              <div key={title} className="mt-3">
+                                <h5 className="text-sm font-semibold">{title}</h5>
+                                <ul className="mt-1 list-none space-y-1 p-0 text-sm text-pretty break-keep text-gray-800">
+                                  {items.map(({ label, description }) => (
+                                    <li key={label} className="flex gap-1 before:content-['·']">
+                                      <span><strong>{label}:</strong> {description}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
                             <ul className="mt-2 list-none space-y-1 p-0 text-sm text-pretty break-keep text-gray-800">
                               {project.features.map((feature) => (
                                 <li
